@@ -1057,7 +1057,6 @@ minFraud response.
 {
   "distance_to_billing_address": 22,
   "distance_to_ip_location": 15,
-  "is_high_risk": true,
   "is_in_ip_country": true,
   "is_postal_in_city": true,
   "latitude": 37.632,
@@ -1068,12 +1067,6 @@ minFraud response.
 <!-- prettier-ignore-start -->
 
 {{< schema-table key="shipping_address" >}}
-
-  {{< minfraud-schema-row key="is_high_risk" type="response" valueType="boolean"  insights="true" factors="true" >}}
-  This field is `true` if the shipping address is an address associated with fraudulent transactions. The field is `false` when the address is not associated with increased risk. The key will only be present when a shipping address is provided.
-
-  [Learn more about the flag for high risk shipping addresses on our Knowledge Base.](https://support.maxmind.com/knowledge-base/articles/billing-and-shipping-address-risk-data-minfraud#high-risk-flag)
-  {{</minfraud-schema-row>}}
 
   {{< minfraud-schema-row key="is_postal_in_city" type="response" valueType="boolean"  insights="true" factors="true" >}}
   This field is `true` if the postal code provided with the address is in the city for the address. The field is `false` when the postal code is not in the city. The key will only be present when a shipping postal code, city, and country have been provided.
@@ -1711,7 +1704,6 @@ Factors services, and a full example of the JSON body document for an error.
   "shipping_address": {
     "distance_to_billing_address": 22,
     "distance_to_ip_location": 15,
-    "is_high_risk": true,
     "is_in_ip_country": true,
     "is_postal_in_city": true,
     "latitude": 37.632,
@@ -1959,7 +1951,6 @@ Factors services, and a full example of the JSON body document for an error.
   "shipping_address": {
     "distance_to_billing_address": 22,
     "distance_to_ip_location": 15,
-    "is_high_risk": true,
     "is_in_ip_country": true,
     "is_postal_in_city": true,
     "latitude": 37.632,
