@@ -21,8 +21,7 @@ later transactions that use that address.
 Some responses that include a shipping address already leave the field out, for
 example when we can't parse the address, so most integrations already handle a
 missing field. If your code reads `shipping_address.is_high_risk` or acts on
-`shipForward=Yes`, please update it before December 9. We're marking the field
-as deprecated in our client APIs and developer docs.
+`shipForward=Yes`, please update it before December 9. We're marking the field as deprecated in our client APIs. On December 9, we'll remove it from our developer docs.
 
 Custom rules that use the high-risk shipping address condition will stay active,
 but the condition will never match. A rule that requires it along with other
