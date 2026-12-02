@@ -19,7 +19,7 @@ later transactions that use that address.
 **What do you need to do?**
 
 Some responses that include a shipping address already leave the field out, for
-example when we can't parse the address. So most integrations already handle a
+example when we can't parse the address, so most integrations already handle a
 missing field. If your code reads `shipping_address.is_high_risk` or acts on
 `shipForward=Yes`, please update it before December 9. We're marking the field
 as deprecated in our client APIs and developer docs.
