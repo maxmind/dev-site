@@ -167,9 +167,9 @@ longer than the longest valid representation of an IPv6 address.
       <tr>
         <td colspan="3">
           <strong>Shipping Address</strong>
-          These fields are used to check against our database of known high risk
-          shipping addresses. You should only pass these fields when shipping
-          physical goods.
+          We use these fields for the shipping address checks, such as
+          <strong>shipCityPostalMatch</strong>. You should only pass these
+          fields when shipping physical goods.
         </td>
       </tr>
       <tr>
@@ -1031,11 +1031,10 @@ signed up for the service. The latest version is 1.3.
         <td>shipForward</td>
         <td>enum</td>
         <td>
-          This field can be either <strong>Yes</strong>, <strong>No</strong>, or
-          <strong>NA</strong>. This indicates whether the customer’s shipping
-          address is in a database of known high risk shipping addresses. The
-          <strong>NA</strong> response indicates that we could not parse the
-          shipping address.
+          This field is deprecated. It is present only if you pass
+          <strong>shipAddr</strong>. It is <strong>No</strong> if we can parse
+          the shipping address and <strong>NA</strong> if we cannot. It is
+          never <strong>Yes</strong>.
         </td>
         <td>1.0</td>
       </tr>
