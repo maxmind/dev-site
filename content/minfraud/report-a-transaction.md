@@ -111,17 +111,19 @@ const client = new minFraud.Client(accountId, licenseKey);
 // A valid tag and at least one of the following are required parameters:
 // maxmindId, minfraudId, transactionId.
 const transactionReport = new minFraud.TransactionReport({
-    tag: minFraud.Constants.Tag.CHARGEBACK,
+  tag: minFraud.Constants.Tag.CHARGEBACK,
 
-    // The following key/values are not mandatory but are encouraged
-    maxmindId: 'ABCD1234',
-    minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
-    transactionId: 'txn123',
-    chargebackCode: 'BL',
-    notes: 'Suspicious account behavior',
-  });
+  // The following key/values are not mandatory but are encouraged
+  maxmindId: 'ABCD1234',
+  minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
+  transactionId: 'txn123',
+  chargebackCode: 'BL',
+  notes: 'Suspicious account behavior',
+});
 
-client.reportTransaction(transactionReport).then(() => ...);
+client.reportTransaction(transactionReport).then(() => {
+  console.log('Transaction reported');
+});
 ```
 
 ```php
