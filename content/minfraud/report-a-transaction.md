@@ -69,10 +69,10 @@ var report = new TransactionReport
 {
     Tag = TransactionReportTag.Chargeback,
 
-    // The following key/values are not mandatory but are encouraged
     MaxMindId = "ABCD1234",
     MinFraudId = new Guid("01c25cb0-f067-4e02-8ed0-a094c580f5e4"),
     TransactionId = "txn123",
+    // The following key/values are not mandatory but are encouraged
     ChargebackCode = "BL",
     Notes = "Suspicious account behavior"
 };
@@ -89,10 +89,10 @@ WebServiceClient client = new WebServiceClient.Builder(accountId, licenseKey).bu
 // A valid tag and at least one of the following are required parameters:
 // maxmindId, minfraudId, transactionId.
 TransactionReport transaction = new TransactionReport.Builder(Tag.CHARGEBACK)
-    // The following key/values are not mandatory but are encouraged
     .maxmindId("ABCD1234")
     .minfraudId(UUID.fromString("01c25cb0-f067-4e02-8ed0-a094c580f5e4"))
     .transactionId("txn123")
+    // The following key/values are not mandatory but are encouraged
     .chargebackCode("BL")
     .notes("Suspicious account behavior")
     .build();
@@ -113,10 +113,10 @@ const client = new minFraud.Client(accountId, licenseKey);
 const transactionReport = new minFraud.TransactionReport({
   tag: minFraud.Constants.Tag.CHARGEBACK,
 
-  // The following key/values are not mandatory but are encouraged
   maxmindId: 'ABCD1234',
   minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
   transactionId: 'txn123',
+  // The following key/values are not mandatory but are encouraged
   chargebackCode: 'BL',
   notes: 'Suspicious account behavior',
 });
@@ -139,10 +139,10 @@ $rt = new ReportTransaction($accountId, $licenseKey);
 // maxmindId, minfraudId, transactionId.
 $rt->report(
     tag: 'chargeback',
-    // The following key/values are not mandatory but are encouraged
     maxmindId: 'ABCD1234',
     minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
     transactionId: 'txn123',
+    // The following key/values are not mandatory but are encouraged
     chargebackCode: 'BL',
     notes: 'Suspicious account behavior'
 );
@@ -159,10 +159,10 @@ with Client(account_id, license_key) as client:
   # maxmind_id, minfraud_id, transaction_id.
   transaction_report = {
     'tag': 'chargeback',
-    # The following key/values are not mandatory but are encouraged
     'maxmind_id': 'ABCD1234',
     'minfraud_id': '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
     'transaction_id': 'txn123',
+    # The following key/values are not mandatory but are encouraged
     'chargeback_code': 'BL',
     'notes': 'Suspicious account behavior',
   }
@@ -179,10 +179,10 @@ async def report():
     # maxmind_id, minfraud_id, transaction_id.
     transaction_report = {
       'tag': 'chargeback',
-      # The following key/values are not mandatory but are encouraged
       'maxmind_id': 'ABCD1234',
       'minfraud_id': '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
       'transaction_id': 'txn123',
+      # The following key/values are not mandatory but are encouraged
       'chargeback_code': 'BL',
       'notes': 'Suspicious account behavior',
     }
@@ -202,10 +202,10 @@ end
 # maxmind_id, minfraud_id, transaction_id.
 txn = Minfraud::Components::Report::Transaction.new(
   tag:             :chargeback,
-  # The following key/values are not mandatory but are encouraged
   maxmind_id:      'ABCD1234',
   minfraud_id:     '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
   transaction_id:  'txn123',
+  # The following key/values are not mandatory but are encouraged
   chargeback_code: 'BL',
   notes:           'Suspicious account behavior',
 )
