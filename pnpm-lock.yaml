@@ -48,8 +48,8 @@ importers:
         specifier: ^16.26.1
         version: 16.26.1(supports-color@7.2.0)(typescript@6.0.3)
       stylelint-config-recommended:
-        specifier: ^17.0.0
-        version: 17.0.0(stylelint@16.26.1(supports-color@7.2.0)(typescript@6.0.3))
+        specifier: ^19.1.0
+        version: 19.1.0(stylelint@16.26.1(supports-color@7.2.0)(typescript@6.0.3))
       stylelint-config-sass-guidelines:
         specifier: ^12.1.0
         version: 12.1.0(postcss@8.5.32)(stylelint@16.26.1(supports-color@7.2.0)(typescript@6.0.3))
@@ -1708,11 +1708,11 @@ packages:
   style-search@0.1.0:
     resolution: {integrity: sha512-Dj1Okke1C3uKKwQcetra4jSuk0DqbzbYtXipzFlFMZtowbF1x7BKJwB9AayVMyFARvU8EDrZdcax4At/452cAg==}
 
-  stylelint-config-recommended@17.0.0:
-    resolution: {integrity: sha512-WaMSdEiPfZTSFVoYmJbxorJfA610O0tlYuU2aEwY33UQhSPgFbClrVJYWvy3jGJx+XW37O+LyNLiZOEXhKhJmA==}
-    engines: {node: '>=18.12.0'}
+  stylelint-config-recommended@19.1.0:
+    resolution: {integrity: sha512-DurXBzvz2cmVX2rM1JMDCbPIq+MRKhIPY743lFk1DjUoyx7giLfN+HR8Hilw+kE2nE5blaXhVf66edvQGnLdwA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      stylelint: ^16.23.0
+      stylelint: ^18.0.0
 
   stylelint-config-sass-guidelines@12.1.0:
     resolution: {integrity: sha512-NTxEtVT6uNSqRvq+A3ScyKhjUrY/Z845TnpWEwnMgIPZ/+/Waa4+51r6OPuQRMu4XZS3D8DK1UaT4TWFBvuuAw==}
@@ -3634,7 +3634,7 @@ snapshots:
 
   style-search@0.1.0: {}
 
-  stylelint-config-recommended@17.0.0(stylelint@16.26.1(supports-color@7.2.0)(typescript@6.0.3)):
+  stylelint-config-recommended@19.1.0(stylelint@16.26.1(supports-color@7.2.0)(typescript@6.0.3)):
     dependencies:
       stylelint: 16.26.1(supports-color@7.2.0)(typescript@6.0.3)
 
