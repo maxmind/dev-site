@@ -34,8 +34,8 @@ the minFraud API:
 ### 2. Create and submit a transaction report object
 
 A transaction report only needs two fields, a transaction identifier, which can
-be the `ip_address`, the `maxmind_id`, the `minfraud_id`, or the
-`transaction_id`, and a `tag`. A `tag` can be one of the following values:
+be the `maxmind_id`, the `minfraud_id`, or the `transaction_id`, and a `tag`. A
+`tag` can be one of the following values:
 
 | Tag             | Description                                                                                                           |
 | --------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -64,16 +64,15 @@ string licenseKey = "LICENSEKEY";
 var client = new WebServiceClient(accountId, licenseKey);
 
 // A valid Tag and at least one of the following are required parameters:
-// IPAddress, MaxMindId, MinFraudId, TransactionId.
+// MaxMindId, MinFraudId, TransactionId.
 var report = new TransactionReport
 {
     Tag = TransactionReportTag.Chargeback,
 
-    // The following key/values are not mandatory but are encouraged
-    IPAddress = IPAddress.Parse("1.1.1.1"),
     MaxMindId = "ABCD1234",
     MinFraudId = new Guid("01c25cb0-f067-4e02-8ed0-a094c580f5e4"),
     TransactionId = "txn123",
+    // The following key/values are not mandatory but are encouraged
     ChargebackCode = "BL",
     Notes = "Suspicious account behavior"
 };
@@ -88,13 +87,12 @@ String licenseKey = "LICENSEKEY";
 WebServiceClient client = new WebServiceClient.Builder(accountId, licenseKey).build();
 
 // A valid tag and at least one of the following are required parameters:
-// ipAddress, maxmindId, minfraudId, transactionId.
+// maxmindId, minfraudId, transactionId.
 TransactionReport transaction = new TransactionReport.Builder(Tag.CHARGEBACK)
-    // The following key/values are not mandatory but are encouraged
-    .ipAddress(InetAddress.getByName("1.1.1.1"))
     .maxmindId("ABCD1234")
     .minfraudId(UUID.fromString("01c25cb0-f067-4e02-8ed0-a094c580f5e4"))
     .transactionId("txn123")
+    // The following key/values are not mandatory but are encouraged
     .chargebackCode("BL")
     .notes("Suspicious account behavior")
     .build();
@@ -111,20 +109,21 @@ const licenseKey = 'LICENSEKEY';
 const client = new minFraud.Client(accountId, licenseKey);
 
 // A valid tag and at least one of the following are required parameters:
-// ipAddress, maxmindId, minfraudId, transactionId.
+// maxmindId, minfraudId, transactionId.
 const transactionReport = new minFraud.TransactionReport({
-    tag: minFraud.Constants.Tag.CHARGEBACK,
+  tag: minFraud.Constants.Tag.CHARGEBACK,
 
-    // The following key/values are not mandatory but are encouraged
-    ipAddress: '1.1.1.1',
-    maxmindId: 'ABCD1234',
-    minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
-    transactionId: 'txn123',
-    chargebackCode: 'BL',
-    notes: 'Suspicious account behavior',
-  });
+  maxmindId: 'ABCD1234',
+  minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
+  transactionId: 'txn123',
+  // The following key/values are not mandatory but are encouraged
+  chargebackCode: 'BL',
+  notes: 'Suspicious account behavior',
+});
 
-client.reportTransaction(transactionReport).then(() => ...);
+client.reportTransaction(transactionReport).then(() => {
+  console.log('Transaction reported');
+});
 ```
 
 ```php
@@ -137,14 +136,13 @@ $licenseKey = 'LICENSEKEY';
 $rt = new ReportTransaction($accountId, $licenseKey);
 
 // A valid tag and at least one of the following are required parameters:
-// ipAddress, maxmindId, minfraudId, transactionId.
+// maxmindId, minfraudId, transactionId.
 $rt->report(
     tag: 'chargeback',
-    // The following key/values are not mandatory but are encouraged
-    ipAddress: '1.1.1.1',
     maxmindId: 'ABCD1234',
     minfraudId: '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
     transactionId: 'txn123',
+    // The following key/values are not mandatory but are encouraged
     chargebackCode: 'BL',
     notes: 'Suspicious account behavior'
 );
@@ -158,14 +156,13 @@ license_key = 'LICENSEKEY'
 
 with Client(account_id, license_key) as client:
   # A valid tag and at least one of the following are required parameters:
-  # ip_address, maxmind_id, minfraud_id, transaction_id.
+  # maxmind_id, minfraud_id, transaction_id.
   transaction_report = {
     'tag': 'chargeback',
-    # The following key/values are not mandatory but are encouraged
-    'ip_address': '1.1.1.1',
     'maxmind_id': 'ABCD1234',
     'minfraud_id': '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
     'transaction_id': 'txn123',
+    # The following key/values are not mandatory but are encouraged
     'chargeback_code': 'BL',
     'notes': 'Suspicious account behavior',
   }
@@ -179,14 +176,13 @@ from minfraud import AsyncClient
 async def report():
   async with AsyncClient(account_id, license_key) as client:
     # A valid tag and at least one of the following are required parameters:
-    # ip_address, maxmind_id, minfraud_id, transaction_id.
+    # maxmind_id, minfraud_id, transaction_id.
     transaction_report = {
       'tag': 'chargeback',
-      # The following key/values are not mandatory but are encouraged
-      'ip_address': '1.1.1.1',
       'maxmind_id': 'ABCD1234',
       'minfraud_id': '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
       'transaction_id': 'txn123',
+      # The following key/values are not mandatory but are encouraged
       'chargeback_code': 'BL',
       'notes': 'Suspicious account behavior',
     }
@@ -203,14 +199,13 @@ Minfraud.configure do |c|
 end
 
 # A valid tag and at least one of the following are required parameters:
-# ip_address, maxmind_id, minfraud_id, transaction_id.
+# maxmind_id, minfraud_id, transaction_id.
 txn = Minfraud::Components::Report::Transaction.new(
   tag:             :chargeback,
-  # The following key/values are not mandatory but are encouraged
-  ip_address:      '1.1.1.1',
   maxmind_id:      'ABCD1234',
   minfraud_id:     '01c25cb0-f067-4e02-8ed0-a094c580f5e4',
   transaction_id:  'txn123',
+  # The following key/values are not mandatory but are encouraged
   chargeback_code: 'BL',
   notes:           'Suspicious account behavior',
 )
@@ -284,7 +279,6 @@ following keys:
 
 | Data field name     | Type        | Data field description                                                                                                                                                                                                                                                                                     |
 | ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ip_address**      | string      | _Conditionally required.[^1]_ The IP address of the customer placing the order. This should be passed as a string like “44.55.66.77” or “2001:db8::2:1”.                                                                                                                                                   |
 | **tag**             | string      | **Required.** A string indicating the likelihood that a transaction may be fraudulent, or `clear` to retract a previous report. Possible values: `not_fraud`, `suspected_fraud`, `spam_or_abuse`, `chargeback`, or `clear`.                                                                                |
 | **chargeback_code** | string      | _Optional._ A string which is provided by your payment processor indicating the [reason for the chargeback](https://en.wikipedia.org/wiki/Chargeback#Reason_codes). It must not contain a NUL character.                                                                                                   |
 | **maxmind_id**      | string (8)  | _Conditionally required.[^1]_ A unique eight character string identifying a minFraud Standard or Premium request. These IDs are returned in the `maxmindID` field of a response for a successful minFraud request.                                                                                         |
@@ -293,8 +287,8 @@ following keys:
 | **transaction_id**  | string      | _Conditionally required.[^1]_ The transaction ID you originally passed to minFraud. It must not contain a NUL character.                                                                                                                                                                                   |
 
 [^1]:
-    You must provide at least one of `ip_address`, `maxmind_id`, `minfraud_id`,
-    or `transaction_id`. You are encouraged to provide as many as you have
+    You must provide at least one of `maxmind_id`, `minfraud_id`, or
+    `transaction_id`. You are encouraged to provide as many as you have
     available to help ensure your transaction is correctly matched.
 
 ### Response
@@ -327,9 +321,7 @@ to handle any valid HTTP 4xx or 5xx status code.
 | NOTES_INVALID           | 400 Bad Request           | Your request includes a `notes` field that exceeds 1000 Unicode characters or contains a NUL character.                                                                                                                                                                                                                                                                       |
 | TAG_REQUIRED            | 400 Bad Request           | Your request does not include a `tag` field.                                                                                                                                                                                                                                                                                                                                  |
 | TAG_INVALID             | 400 Bad Request           | Your request includes an invalid `tag` field.                                                                                                                                                                                                                                                                                                                                 |
-| TRANSACTION_ID_REQUIRED | 400 Bad Request           | Your request must include one of the following fields: `ip_address`, `maxmind_id`, `minfraud_id`, or `transaction_id`.                                                                                                                                                                                                                                                        |
-| IP_ADDRESS_INVALID      | 400 Bad Request           | You have not supplied a valid IPv4 or IPv6 address.                                                                                                                                                                                                                                                                                                                           |
-| IP_ADDRESS_RESERVED     | 400 Bad Request           | You have supplied an IP address which belongs to a reserved or private range.                                                                                                                                                                                                                                                                                                 |
+| TRANSACTION_ID_REQUIRED | 400 Bad Request           | Your request must include one of the following fields: `maxmind_id`, `minfraud_id`, or `transaction_id`.                                                                                                                                                                                                                                                                      |
 | `<FIELD>`\_INVALID      | 400 Bad Request           | A request field has the wrong JSON type. This applies to every request field, including fields with their own row, such as `tag` and `notes`. `<FIELD>` is the field name in upper case, for example `TRANSACTION_ID_INVALID` or `CHARGEBACK_CODE_INVALID`. `TRANSACTION_ID_INVALID` and `CHARGEBACK_CODE_INVALID` are also returned when the field contains a NUL character. |
 | AUTHORIZATION_INVALID   | 401 Unauthorized          | You have supplied an invalid [MaxMind account ID and/or license key](https://www.maxmind.com/en/accounts/current/license-key) in the [Authorization](#authorization-and-security) header.                                                                                                                                                                                     |
 | LICENSE_KEY_REQUIRED    | 401 Unauthorized          | You have not supplied a [MaxMind license key](https://www.maxmind.com/en/accounts/current/license-key) in the [Authorization](#authorization-and-security) header.                                                                                                                                                                                                            |
@@ -343,10 +335,10 @@ to handle any valid HTTP 4xx or 5xx status code.
 ### Example using curl
 
 ```bash
-curl -H "Content-Type: application/json"                \
-     --user 1:foo                                       \
-     -X POST                                            \
-     -v                                                 \
-     -d '{"ip_address":"1.2.3.4","tag":"suspected_fraud","transaction_id":"1"}' \
+curl -H "Content-Type: application/json"                 \
+     --user 1:foo                                        \
+     -X POST                                             \
+     -v                                                  \
+     -d '{"tag":"suspected_fraud","transaction_id":"1"}' \
      https://minfraud.maxmind.com/minfraud/v2.0/transactions/report
 ```
