@@ -14,6 +14,9 @@ const allowedPurposes = new Set<string>();
 // fail.
 let siteSearchRequested = false;
 
+// Whether the visitor clicked the search button before the widget loaded.
+let openSearchWhenLoaded = false;
+
 // The consent modal and the site search widget both need Zaraz. Content
 // blockers can stop Zaraz from loading, so their buttons stay hidden until
 // the Zaraz Consent API is ready.
@@ -37,18 +40,30 @@ window.addEventListener('DOMContentLoaded', () => {
   // the consent modal instead of doing nothing. If site search is allowed
   // but the widget is missing, for example because the request to load it
   // failed, the click asks Zaraz to load it.
-  document
-    .querySelector('#searchWidgetTrigger')
-    ?.addEventListener('click', () => {
-      if (document.querySelector('gen-search-widget')) {
-        return;
-      }
-      if (isSiteSearchAllowed()) {
-        loadSiteSearch();
-      } else {
-        showConsentModal();
-      }
-    });
+  const $searchButton = document.querySelector<HTMLElement>(
+    '#searchWidgetTrigger'
+  );
+  $searchButton?.addEventListener('click', () => {
+    // The loaded widget opens search on its own.
+    if (customElements.get('gen-search-widget')) {
+      return;
+    }
+    openSearchWhenLoaded = true;
+    if (isSiteSearchAllowed()) {
+      loadSiteSearch();
+    } else {
+      showConsentModal();
+    }
+  });
+
+  // The widget listens for clicks only after it loads, so it did not get the
+  // click that loaded it.
+  void customElements.whenDefined('gen-search-widget').then(() => {
+    if (openSearchWhenLoaded) {
+      openSearchWhenLoaded = false;
+      $searchButton?.click();
+    }
+  });
 });
 
 function onConsentAPIReady() {
@@ -81,6 +96,10 @@ function updateTools() {
   // on an earlier visit.
   if (isSiteSearchAllowed()) {
     loadSiteSearch();
+  } else {
+    // The visitor declined site search after a search click. Do not open
+    // search if they allow it later.
+    openSearchWhenLoaded = false;
   }
 }
 
