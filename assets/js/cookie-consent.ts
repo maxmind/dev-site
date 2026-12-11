@@ -58,6 +58,11 @@ function updateSiteSearch() {
     siteSearchRequested || document.querySelector('gen-search-widget') !== null;
   const allowed = isSiteSearchAllowed();
 
+  // An unknown state is not a withdrawal. Reloading here could loop.
+  if (allowed === undefined) {
+    return;
+  }
+
   if (siteSearchLoaded && !allowed) {
     location.reload();
     return;
@@ -73,10 +78,11 @@ function updateSiteSearch() {
   zaraz?.consent?.sendQueuedEvents();
 }
 
-function isSiteSearchAllowed() {
+// Returns undefined if the consent state is unknown.
+function isSiteSearchAllowed(): boolean | undefined {
   if (typeof zaraz === 'undefined' || !zaraz.consent) {
     console.error('Zaraz consent is not available; cannot check site search');
-    return false;
+    return undefined;
   }
 
   const allowed = zaraz.consent.get(SITE_SEARCH_PURPOSE_ID);
@@ -84,7 +90,6 @@ function isSiteSearchAllowed() {
     console.error(
       `Zaraz has no consent purpose ${SITE_SEARCH_PURPOSE_ID} for site search`
     );
-    return false;
   }
 
   return allowed;
