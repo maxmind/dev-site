@@ -7,6 +7,8 @@ declare const zaraz:
         APIReady: boolean;
         // Returns undefined if the purpose does not exist.
         get: (purposeId: string) => boolean | undefined;
+        // Maps each purpose ID to whether the visitor allows it.
+        getAll: () => Record<string, boolean>;
         sendQueuedEvents: () => void;
       };
       showConsentModal?: () => void;

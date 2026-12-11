@@ -2,24 +2,23 @@
 // settings.
 const SITE_SEARCH_PURPOSE_ID = 'pGJb';
 
+// The purposes the visitor allowed on this page. Zaraz may have loaded their
+// tools.
+const allowedPurposes = new Set<string>();
+
 // Whether this page asked Zaraz to load site search.
 let siteSearchRequested = false;
 
 // The consent modal and the site search widget both need Zaraz. Content
 // blockers can stop Zaraz from loading, so their buttons stay hidden until
 // the Zaraz Consent API is ready.
-document.addEventListener('zarazConsentAPIReady', showZarazButtons);
+document.addEventListener('zarazConsentAPIReady', onConsentAPIReady);
 
-// Zaraz loads newly allowed tools after the visitor confirms the consent
-// modal only if the page loaded without a consent cookie. This loads site
-// search in the other case too, for example for a visitor who declined it on
-// an earlier visit. Zaraz also does not unload a tool when the visitor
-// withdraws consent, so the page reloads without site search.
-document.addEventListener('zarazConsentChoicesUpdated', updateSiteSearch);
+document.addEventListener('zarazConsentChoicesUpdated', updateTools);
 
 window.addEventListener('DOMContentLoaded', () => {
   if (typeof zaraz !== 'undefined' && zaraz.consent?.APIReady) {
-    showZarazButtons();
+    onConsentAPIReady();
   }
 
   // Reopens the Zaraz consent modal so visitors can change their cookie
@@ -45,6 +44,46 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+function onConsentAPIReady() {
+  showZarazButtons();
+  if (typeof zaraz !== 'undefined' && zaraz.consent) {
+    recordAllowedPurposes(zaraz.consent.getAll());
+  }
+}
+
+function updateTools() {
+  if (typeof zaraz === 'undefined' || !zaraz.consent) {
+    console.error('Zaraz consent is not available; cannot update tools');
+    return;
+  }
+
+  // Zaraz does not unload a tool when the visitor withdraws consent, so the
+  // page reloads without it.
+  const choices = zaraz.consent.getAll();
+  for (const purposeId of allowedPurposes) {
+    if (choices[purposeId] === false) {
+      location.reload();
+      return;
+    }
+  }
+  recordAllowedPurposes(choices);
+
+  // Zaraz loads newly allowed tools after the visitor confirms the consent
+  // modal only if the page loaded without a consent cookie. This loads site
+  // search in the other case too, for example for a visitor who declined it
+  // on an earlier visit.
+  if (
+    !siteSearchRequested &&
+    !document.querySelector('gen-search-widget') &&
+    isSiteSearchAllowed()
+  ) {
+    // This sends the consented pageview, which runs every allowed tool. A
+    // tool that already runs on this page runs again.
+    siteSearchRequested = true;
+    zaraz.consent.sendQueuedEvents();
+  }
+}
+
 function showZarazButtons() {
   document
     .querySelectorAll<HTMLElement>('.js-requires-zaraz-consent')
@@ -53,29 +92,12 @@ function showZarazButtons() {
     });
 }
 
-function updateSiteSearch() {
-  const siteSearchLoaded =
-    siteSearchRequested || document.querySelector('gen-search-widget') !== null;
-  const allowed = isSiteSearchAllowed();
-
-  // An unknown state is not a withdrawal. Reloading here could loop.
-  if (allowed === undefined) {
-    return;
+function recordAllowedPurposes(choices: Record<string, boolean>) {
+  for (const [purposeId, allowed] of Object.entries(choices)) {
+    if (allowed) {
+      allowedPurposes.add(purposeId);
+    }
   }
-
-  if (siteSearchLoaded && !allowed) {
-    location.reload();
-    return;
-  }
-
-  if (siteSearchLoaded || !allowed) {
-    return;
-  }
-
-  // This sends the consented pageview, which runs every allowed tool. A tool
-  // that already runs on this page runs again.
-  siteSearchRequested = true;
-  zaraz?.consent?.sendQueuedEvents();
 }
 
 // Returns undefined if the consent state is unknown.
