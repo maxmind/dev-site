@@ -108,7 +108,8 @@ function updateTools(modalConfirmed: boolean) {
   // Zaraz loads newly allowed tools after the visitor confirms the consent
   // modal only if the page loaded without a consent cookie. This loads site
   // search in the other case too, for example for a visitor who declined it
-  // on an earlier visit.
+  // on an earlier visit. In that case, other newly allowed tools, such as GTM
+  // and chat, start on the next page.
   if (isSiteSearchAllowed()) {
     loadSiteSearch();
   } else if (modalConfirmed) {
