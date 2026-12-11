@@ -8,13 +8,16 @@
       {{- partial "footer.html" . -}}
     </div>
   </body>
-  {{ $codeset := resources.Get "js/codeset.ts" | js.Build }}
+  {{/* The bundle is one script, so an error in one file stops the files after
+  it. cookie-consent.ts comes first: if it does not run, the search and cookie
+  consent buttons stay hidden. */}}
   {{ $cookieConsent := resources.Get "js/cookie-consent.ts" | js.Build }}
+  {{ $codeset := resources.Get "js/codeset.ts" | js.Build }}
   {{ $geoipCrontab := resources.Get "js/geoip-crontab.ts" | js.Build }}
   {{ $sidebar := resources.Get "js/sidebar.ts" | js.Build }}
   {{ $systemStatus := resources.Get "js/system-status.ts" | js.Build }}
   {{ $copyMarkdown := resources.Get "js/copy-markdown.ts" | js.Build }}
   {{ $releaseNoteAnchors := resources.Get "js/release-note-anchors.ts" | js.Build }}
-  {{ $js := slice $codeset $cookieConsent $geoipCrontab $sidebar $systemStatus $copyMarkdown $releaseNoteAnchors | resources.Concat "js/bundle.js" }}
+  {{ $js := slice $cookieConsent $codeset $geoipCrontab $sidebar $systemStatus $copyMarkdown $releaseNoteAnchors | resources.Concat "js/bundle.js" }}
   <script type="module" src="{{ $js.RelPermalink }}"></script>
 </html>
