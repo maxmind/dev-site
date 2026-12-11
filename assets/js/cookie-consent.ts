@@ -22,7 +22,22 @@ let openSearchWhenLoaded = false;
 // the Zaraz Consent API is ready.
 document.addEventListener('zarazConsentAPIReady', onConsentAPIReady);
 
-document.addEventListener('zarazConsentChoicesUpdated', updateTools);
+document.addEventListener('zarazConsentChoicesUpdated', () =>
+  updateTools(true)
+);
+
+// The visitor can change their choices in another tab, or on another page
+// before the browser restores this one from the back/forward cache.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    updateToolsIfConsentReady();
+  }
+});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    updateToolsIfConsentReady();
+  }
+});
 
 window.addEventListener('DOMContentLoaded', () => {
   if (typeof zaraz !== 'undefined' && zaraz.consent?.APIReady) {
@@ -73,7 +88,7 @@ function onConsentAPIReady() {
   }
 }
 
-function updateTools() {
+function updateTools(modalConfirmed: boolean) {
   if (typeof zaraz === 'undefined' || !zaraz.consent) {
     console.error('Zaraz consent is not available; cannot update tools');
     return;
@@ -96,10 +111,16 @@ function updateTools() {
   // on an earlier visit.
   if (isSiteSearchAllowed()) {
     loadSiteSearch();
-  } else {
+  } else if (modalConfirmed) {
     // The visitor declined site search after a search click. Do not open
     // search if they allow it later.
     openSearchWhenLoaded = false;
+  }
+}
+
+function updateToolsIfConsentReady() {
+  if (typeof zaraz !== 'undefined' && zaraz.consent?.APIReady) {
+    updateTools(false);
   }
 }
 
