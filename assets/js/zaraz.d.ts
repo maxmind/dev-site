@@ -9,7 +9,6 @@ declare const zaraz:
         get: (purposeId: string) => boolean | undefined;
         // Maps each purpose ID to whether the visitor allows it.
         getAll: () => Record<string, boolean>;
-        sendQueuedEvents: () => void;
       };
       showConsentModal?: () => void;
       track: (

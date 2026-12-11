@@ -2,6 +2,10 @@
 // settings.
 const SITE_SEARCH_PURPOSE_ID = 'pGJb';
 
+// The zaraz.track() event of the Zaraz trigger that runs only the site search
+// tool.
+const SITE_SEARCH_EVENT = 'site_search_allowed';
+
 // The purposes the visitor allowed on this page. Zaraz may have loaded their
 // tools.
 const allowedPurposes = new Set<string>();
@@ -71,16 +75,17 @@ function updateTools() {
   // Zaraz loads newly allowed tools after the visitor confirms the consent
   // modal only if the page loaded without a consent cookie. This loads site
   // search in the other case too, for example for a visitor who declined it
-  // on an earlier visit.
+  // on an earlier visit. The trigger runs only the site search tool, which
+  // adds the widget only once.
   if (
     !siteSearchRequested &&
     !document.querySelector('gen-search-widget') &&
     isSiteSearchAllowed()
   ) {
-    // This sends the consented pageview, which runs every allowed tool. A
-    // tool that already runs on this page runs again.
     siteSearchRequested = true;
-    zaraz.consent.sendQueuedEvents();
+    zaraz.track(SITE_SEARCH_EVENT).catch((error) => {
+      console.error('Zaraz could not load site search:', error);
+    });
   }
 }
 
