@@ -3,11 +3,11 @@ lockfile = true
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-hugo = "0.164.0"
+hugo = "0.172.0"
 lychee = "0.24.2"
-"github:pnpm/pnpm" = "v12.14.0"
-"github:houseabsolute/precious" = "0.11.0"
-"github:sass/dart-sass" = "1.97.3"
+"github:pnpm/pnpm" = "v12.29.0"
+"github:houseabsolute/precious" = "1.0.0"
+"github:sass/dart-sass" = "1.109.0"
 
 [tasks.check-links]
 description = "Build the site and check links with lychee"
