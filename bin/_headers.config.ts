@@ -38,7 +38,7 @@ const config: HeadersConfig = {
 
             // https://knowledge.hubspot.com/domains-and-urls/ssl-and-domain-security-in-hubspot#content-security-policy
 
-            // HubSpot API
+            // HubSpot API (conversations embed)
             'https://api.hubspot.com',
 
             // HubSpot static assets (conversations embed)
@@ -95,16 +95,8 @@ const config: HeadersConfig = {
 
             // https://knowledge.hubspot.com/domains-and-urls/ssl-and-domain-security-in-hubspot#content-security-policy
 
-            // HubSpot tracking code
-            'https://js.hs-scripts.com',
-
-            // HubSpot Analytics
-            'https://js.hs-analytics.net',
-
-            // HubSpot cookie banner
-            'https://js.hs-banner.com',
-
-            // HubSpot Conversations and Chatflows
+            // HubSpot Conversations and Chatflows, injected by the Zaraz
+            // HubSpot managed component's chat action
             'https://js.usemessages.com',
 
             // MaxMind marketing site
