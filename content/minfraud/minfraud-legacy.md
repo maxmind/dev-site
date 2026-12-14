@@ -1033,8 +1033,8 @@ signed up for the service. The latest version is 1.3.
         <td>
           This field is deprecated. It is present only if you pass
           <strong>shipAddr</strong>. It is <strong>No</strong> if we can parse
-          the shipping address and <strong>NA</strong> if we cannot. It is
-          never <strong>Yes</strong>.
+          the shipping address and <strong>NA</strong> if we cannot. It is never
+          <strong>Yes</strong>.
         </td>
         <td>1.0</td>
       </tr>
