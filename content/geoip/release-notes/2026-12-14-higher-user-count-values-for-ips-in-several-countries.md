@@ -24,4 +24,4 @@ This is a non-breaking change. The fields and their value ranges stay the same.
 If your rules use a fixed user count threshold, more IPs in these countries
 might cross it.
 
-[Learn more about user counts on our Knowledge Base](/knowledge-base/articles/maxmind-user-context-data#user-counts).
+[Learn more about user counts on our Knowledge Base](https://support.maxmind.com/knowledge-base/articles/maxmind-user-context-data#user-counts).
