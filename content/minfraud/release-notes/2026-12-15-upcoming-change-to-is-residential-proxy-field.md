@@ -3,6 +3,7 @@ title = 'Upcoming change to `is_residential_proxy` field'
 date = 2026-12-15T10:24:40-07:00
 draft = false
 +++
+
 We plan to add a new `is_isp_proxy` field and mark the `is_residential_proxy`
 field as deprecated.
 
