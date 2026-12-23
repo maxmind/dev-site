@@ -13,6 +13,8 @@ module.exports = {
     'stylelint-order',
   ],
   rules: {
+    // This rule and value-no-invalid parse SCSS as CSS and report valid SCSS.
+    'at-rule-prelude-no-invalid': null,
     'max-nesting-depth': 4,
     'nesting-selector-no-missing-scoping-root': null,
     'no-invalid-position-declaration': null,
@@ -143,12 +145,13 @@ module.exports = {
         ],
       },
     ],
-    'selector-class-pattern': [
+    'scss/selector-class-pattern': [
       '[a-z]([a-zA-Z0-9]+)?$',
       {
         resolveNestedSelectors: true,
       },
     ],
+    'selector-class-pattern': null,
     'selector-max-compound-selectors': 5,
     'selector-pseudo-class-no-unknown': [
       true,
@@ -158,5 +161,6 @@ module.exports = {
         ],
       },
     ],
+    'value-no-invalid': null,
   },
 };

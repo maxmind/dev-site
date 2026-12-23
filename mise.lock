@@ -166,25 +166,25 @@ url = "https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/ly
 url_api = "https://api.github.com/repos/lycheeverse/lychee/releases/assets/409959491"
 
 [[tools.node]]
-version = "22.22.0"
+version = "22.24.0"
 backend = "core:node"
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:25ba95dfb96871fa2ef977f11f95ea90818c8fa15c0f2110771db08d4ba423be"
-url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-arm64.tar.gz"
+checksum = "sha256:c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85"
+url = "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:c33c39ed9c80deddde77c960d00119918b9e352426fd604ba41638d6526a4744"
-url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-x64.tar.gz"
+checksum = "sha256:041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
+url = "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:5ed4db0fcf1eaf84d91ad12462631d73bf4576c1377e192d222e48026a902640"
-url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-darwin-arm64.tar.gz"
+checksum = "sha256:3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
+url = "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz"
 
 [tools.node."platforms.macos-x64"]
-checksum = "sha256:5ea50c9d6dea3dfa3abb66b2656f7a4e1c8cef23432b558d45fb538c7b5dedce"
-url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-darwin-x64.tar.gz"
+checksum = "sha256:c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741"
+url = "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:c97fa376d2becdc8863fcd3ca2dd9a83a9f3468ee7ccf7a6d076ec66a645c77a"
-url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-win-x64.zip"
+checksum = "sha256:4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366"
+url = "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip"
