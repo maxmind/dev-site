@@ -8,8 +8,8 @@
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
-    "baseline-browser-mapping": "^2.11.44",
-    "caniuse-lite": "^1.0.30001833",
+    "baseline-browser-mapping": "^2.11.46",
+    "caniuse-lite": "^1.0.30001835",
     "cspell": "^10.7.0",
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
@@ -23,7 +23,7 @@
     "stylelint-no-unsupported-browser-features": "^8.1.2",
     "stylelint-order": "^9.0.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "engines": {
     "node": ">=22.21.1",
