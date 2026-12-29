@@ -13,6 +13,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # typescript-eslint supports TypeScript 7 only as an experiment. Remove
+      # this when the support is stable (typescript-eslint#13457).
+      - dependency-name: typescript
+        versions:
+          - '>= 7'
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
